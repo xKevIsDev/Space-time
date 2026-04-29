@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --void: #05060a;
+    --void-2: #0a0c14;
+    --ink: #e9e6dd;
+    --ink-dim: #8a8578;
+    --ember: #d4a373;
+    --aurora: #5fb4a2;
+    --signal: #c8d3a3;
+  }
+
+  html, body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    z-index: 60;
+  }
+
+  .vignette::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+    z-index: 50;
+  }
+
+  .chromatic {
+    text-shadow:
+      -0.5px 0 rgba(95,180,162,0.35),
+      0.5px 0 rgba(212,163,115,0.35);
+  }
+
+  @keyframes drift {
+    0% { transform: translate3d(0,0,0); }
+    50% { transform: translate3d(-40px,-20px,0); }
+    100% { transform: translate3d(0,0,0); }
+  }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes counter-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes tick {
+    0%, 95%, 100% { transform: scaleX(1); }
+    97% { transform: scaleX(1.4); }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-wave {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+  }
+
+  @keyframes streak {
+    0% { transform: translateX(0) translateY(0) rotate(15deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(300%) translateY(50%) rotate(15deg); opacity: 0; }
+  }
+
+  @keyframes constellation {
+    0%, 100% { stroke-opacity: 0.2; }
+    50% { stroke-opacity: 0.7; }
+  }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(212,163,115,0.2); }
+    50% { box-shadow: 0 0 60px rgba(212,163,115,0.5); }
+  }
+
+  @keyframes blink-star {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  @keyframes warp-line {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-drift { animation: drift 24s ease-in-out infinite; }
+  .animate-orbit { animation: orbit 60s linear infinite; }
+  .animate-counter-orbit { animation: counter-orbit 90s linear infinite; }
+  .animate-pulse-soft { animation: pulse-soft 4s ease-in-out infinite; }
+  .animate-rise { animation: rise 0.8s ease-out both; }
+  .animate-float { animation: float-y 6s ease-in-out infinite; }
+  .animate-glow { animation: glow-pulse 4s ease-in-out infinite; }
+  .animate-blink { animation: blink-star 3s ease-in-out infinite; }
+  .animate-spin-slow { animation: spin-slow 40s linear infinite; }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(233,230,221,0.3), transparent);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, #d4a373 0%, #f1d5b1 50%, #d4a373 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+}

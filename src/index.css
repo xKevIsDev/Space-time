@@ -87,11 +87,6 @@
     100% { background-position: 200% 0; }
   }
 
-  @keyframes tick {
-    0%, 95%, 100% { transform: scaleX(1); }
-    97% { transform: scaleX(1.4); }
-  }
-
   @keyframes rise {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -129,16 +124,6 @@
     50% { opacity: 1; transform: scale(1.4); }
   }
 
-  @keyframes warp-line {
-    0% { stroke-dashoffset: 100; }
-    100% { stroke-dashoffset: 0; }
-  }
-
-  @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
   .animate-drift { animation: drift 24s ease-in-out infinite; }
   .animate-orbit { animation: orbit 60s linear infinite; }
   .animate-counter-orbit { animation: counter-orbit 90s linear infinite; }
@@ -147,14 +132,10 @@
   .animate-float { animation: float-y 6s ease-in-out infinite; }
   .animate-glow { animation: glow-pulse 4s ease-in-out infinite; }
   .animate-blink { animation: blink-star 3s ease-in-out infinite; }
-  .animate-spin-slow { animation: spin-slow 40s linear infinite; }
+  .animate-spin-slow { animation: orbit 40s linear infinite; }
 
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
-
-  .hairline {
-    background: linear-gradient(90deg, transparent, rgba(233,230,221,0.3), transparent);
-  }
 
   .gold-shimmer {
     background: linear-gradient(90deg, #d4a373 0%, #f1d5b1 50%, #d4a373 100%);

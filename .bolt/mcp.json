@@ -2,6 +2,9 @@
   "mcpServers": {
     "stripe": {
       "enabled": false
+    },
+    "higgsfield": {
+      "enabled": true
     }
   }
 }
